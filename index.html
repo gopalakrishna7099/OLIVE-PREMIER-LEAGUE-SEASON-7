@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPL SEASON-7 Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+display:flex;
+background:#6b4478;
+color:#fff;
+height:100vh;
+overflow:hidden;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:220px;
+background:#46314d;
+padding:20px;
+border-right:1px solid rgba(255,255,255,.1);
+overflow-y:auto;
+}
+
+.sidebar h2{
+color:gold;
+text-align:center;
+margin-bottom:20px;
+}
+
+.sidebar h3{
+color:Orange;
+text-align:center;
+margin-bottom:20px;
+}
+
+.team-btn{
+padding:12px;
+margin:8px 0;
+background:rgba(255,255,255,.05);
+border-radius:10px;
+cursor:pointer;
+text-align:center;
+transition:.3s;
+font-weight:600;
+}
+
+.team-btn:hover{
+background:gold;
+color:#000;
+transform:scale(1.05);
+}
+
+/* MAIN */
+.main{
+flex:1;
+overflow-y:auto;
+padding:5px;
+}
+
+/* HERO */
+.hero{
+padding:15px;
+border-radius:20px;
+background:linear-gradient(135deg,#1d4ed8,#0b1224);
+position:relative;
+overflow:hidden;
+}
+
+.hero h1{
+font-size:2rem;
+color:gold;
+}
+
+.owner{
+display:flex;
+align-items:center;
+gap:10px;
+margin-top:15px;
+}
+
+.owner{
+display:flex;
+align-items:Left;
+justify-content:Left;
+gap:px;
+margin-top:1px;
+flex-wrap:wrap;
+}
+
+.stats{
+display:flex;
+gap:10px;
+margin-top:2px;
+}
+
+.stat{
+background:rgba(255,255,255,.08);
+padding:1px;
+border-radius:12px;
+text-align:center;
+width:100px;
+}
+
+/* SEARCH */
+.search{
+margin:10px 0;
+}
+
+.search input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:none;
+outline:none;
+}
+
+/* PLAYERS */
+.players{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:15px;
+}
+
+.player{
+background:rgba(255,255,255,.07);
+padding:15px;
+border-radius:15px;
+text-align:center;
+transition:.3s;
+}
+
+.player:hover{
+transform:translateY(-8px);
+background:rgba(255,215,0,.15);
+}
+
+.player img{
+width:100px;
+height:100px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid #fff;
+}
+
+.player h4{
+margin-top:10px;
+font-size:14px;
+}
+
+
+
+
+
+/* =========================
+   MOBILE RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+
+body{
+flex-direction: column;
+height: auto;
+overflow-y: auto;
+}
+
+/* SIDEBAR → TOP BAR */
+.sidebar{
+width: 100%;
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 10px;
+border-right: none;
+border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.sidebar h2{
+font-size: 16px;
+margin-bottom: 10px;
+}
+
+.team-btn{
+display: inline-block;
+width: 45%;
+margin: 5px;
+font-size: 12px;
+padding: 8px;
+}
+
+/* MAIN AREA */
+.main{
+padding: 10px;
+}
+
+/* HERO */
+.hero{
+padding: 10px;
+border-radius: 15px;
+}
+
+.hero h1{
+font-size: 18px;
+}
+
+.owner{
+flex-direction: column;
+text-align: center;
+gap: 10px;
+}
+
+.owner img{
+width: 90px;
+height: 90px;
+}
+
+/* STATS */
+.stats{
+flex-direction: column;
+gap: 10px;
+align-items: center;
+}
+
+.stat{
+width: 90%;
+}
+
+/* SEARCH */
+.search input{
+padding: 10px;
+font-size: 14px;
+}
+
+/* PLAYERS GRID */
+.players{
+grid-template-columns: repeat(2, 1fr);
+gap: 10px;
+}
+
+.player img{
+width: 70px;
+height: 70px;
+}
+
+.player h4{
+font-size: 12px;
+}
+}
+
+/* SMALL MOBILE (extra fix) */
+@media (max-width: 420px) {
+
+.players{
+grid-template-columns: repeat(1, 1fr);
+}
+
+.team-btn{
+width: 100%;
+}
+}
+
+
+#muteBtn{
+padding:8px 15px;
+margin-top:8px;
+border:none;
+border-radius:8px;
+background:gold;
+color:#000;
+font-weight:600;
+cursor:pointer;
+}
+
+#muteBtn:hover{
+opacity:.9;
+}
+
+#dateTime{
+font-size:14px;
+font-weight:600;
+color:#fff;
+}
+
+
+/* IMAGE ZOOM */
+
+.image-modal{
+    display:none;
+    position:fixed;
+    z-index:9999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.95);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    max-width:90%;
+    max-height:90%;
+    border-radius:15px;
+    box-shadow:0 0 25px rgba(255,255,255,.3);
+    animation:zoomIn .3s ease;
+}
+
+.close-modal{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:40px;
+    color:white;
+    cursor:pointer;
+}
+
+@keyframes zoomIn{
+    from{
+        transform:scale(.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.player img{
+    cursor:pointer;
+}
+
+.poster-img{
+    width:150px;
+    height:auto;
+    max-height:220px;
+    object-fit:contain;
+    border-radius:15px;
+    border:3px solid gold;
+    box-shadow:0 0 20px rgba(255,215,0,.5);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.poster-img:hover{
+    transform:scale(1.05);
+}
+
+
+@media (max-width:768px){
+    .poster-img{
+        width:90px;
+        height:153px;
+    }
+}
+
+@media (max-width:768px){
+    .owner-photo{
+        width:90px;
+        height:90px;
+    }
+
+
+    .poster-img{
+        width:90px;
+        height:153px;
+    }
+}
+
+
+
+.owner-photo{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid gold;
+    box-shadow:0 0 15px rgba(255,215,0,.4);
+}
+
+.poster-img{
+    width:150px;
+    height:255px;
+    object-fit:cover;
+    border-radius:15px;
+    border:3px solid gold;
+}
+
+.trophy-img{
+    width:150px;
+    height:220px;
+    object-fit:cover;
+    border-radius:15px;
+    border:3px solid gold;
+}
+
+.logo-banner{
+    position:relative;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#0b1224);
+    border:1px solid rgba(255,215,0,.25);
+    border-radius:18px;
+    padding:15px;
+    margin-bottom:20px;
+    overflow:hidden;
+
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.35),
+    inset 0 0 30px rgba(255,215,0,.05);
+}
+
+.logo-banner::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:2px;
+
+    background:linear-gradient(
+        90deg,
+        gold,
+        orange,
+        gold
+    );
+}
+
+.league-logo{
+    display:block;
+    width:100%;
+    max-width:300px;
+    height:auto;
+    margin:0 auto 12px;
+    object-fit:contain;
+
+
+    filter:
+    drop-shadow(0 0 12px rgba(255,215,0,.5));
+}
+
+.league-info{
+    text-align:center;
+}
+
+
+
+.league-info h2{
+    color:white;
+    font-size:12px;
+    line-height:1.3;
+    margin-bottom:5px;
+    font-weight:800;
+}
+
+
+@media (max-width:768px){
+
+    .logo-banner{
+        padding:10px;
+        border-radius:12px;
+    }
+
+    .league-logo{
+        max-width:140px;
+    }
+
+    .league-info h2{
+        font-size:14px;
+    }
+
+    .league-info p{
+        font-size:11px;
+    }
+
+    .league-tag{
+        font-size:9px;
+        padding:3px 8px;
+    }
+}
+
+@media (max-width:420px){
+
+    .league-logo{
+        max-width:120px;
+    }
+
+    .league-info h2{
+        font-size:12px;
+    }
+
+    .league-info p{
+        font-size:10px;
+    }
+}
+
+
+
+.leaderboard-btn{
+    background:linear-gradient(135deg,gold,orange);
+    color:#000;
+    font-weight:700;
+}
+
+.leaderboard-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.leaderboard-img{
+    width:70%;
+    border-radius:15px;
+    border:3px solid gold;
+    box-shadow:0 0 20px rgba(255,215,0,.3);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.leaderboard-img:hover{
+    transform:scale(1.03);
+}
+
+@media(max-width:768px){
+    .leaderboard-grid{
+        grid-template-columns:1fr;
+        padding:10px;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<div class="logo-banner">
+
+    <img src="./LOGO.PNG" alt="OPL Logo" class="league-logo">
+
+    <div class="league-info">
+        
+        <h2>OLIVE PREMIER LEAGUE SEASON-7</h2>
+
+        
+    </div>
+
+
+</div>
+	<!-- <div class="logo-banner">
+
+    <img src="./Final1.JPG" alt="Final Logo" class="league-logo">
+</div> -->
+
+
+<h3>TEAMS NAMES</h3>
+<div class="team-btn leaderboard-btn" onclick="showLeaderboard()">
+ Score Board season-6
+</div>
+
+<div id="teamList"></div>
+
+
+
+</div>
+
+
+
+<!-- MAIN -->
+<div class="main">
+
+
+
+<div class="hero" id="hero">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+        <div>
+            <h1>OPL Dashboard</h1>
+            <p>Select a team</p>
+        </div>
+
+        <div style="text-align:right;">
+            <div id="dateTime"></div>
+            <button id="muteBtn">🔊 Voice ON</button>
+        </div>
+    </div>
+</div>
+
+<div class="search">
+<input type="text" id="search" placeholder="Search player...">
+</div>
+
+<div class="players" id="players"></div>
+
+<div id="leaderboardPage" style="display:none;">
+    <h2 style="text-align:center;color:gold;margin:20px 0;">
+        🏆 OPL Last Season-6 Scores Leaderboard
+    </h2>
+
+    <div class="leaderboard-grid">
+         <img src="./Final1.jpg" class="leaderboard-img" onclick="zoomImage('./Final1.jpg')">
+        <img src="./TURBO.PNG" class="leaderboard-img" onclick="zoomImage('./TURBO.PNG')">
+        <img src="./OLIVE.PNG" class="leaderboard-img" onclick="zoomImage('./OLIVE.PNG')"><br></br>
+        <img src="./TEAM.PNG" class="leaderboard-img" onclick="zoomImage('./TEAM.PNG')">
+		
+        <img src="./BLACK.PNG" class="leaderboard-img" onclick="zoomImage('./BLACK.PNG')">
+        <img src="./BLUE.PNG" class="leaderboard-img" onclick="zoomImage('./BLUE.PNG')">
+        <img src="./POWER.PNG" class="leaderboard-img" onclick="zoomImage('./POWER.PNG')">
+        <img src="./SHADOW.PNG" class="leaderboard-img" onclick="zoomImage('./SHADOW.PNG')">
+        <img src="./VICTORY.PNG" class="leaderboard-img" onclick="zoomImage('./VICTORY.PNG')">
+		<img src="./BOWLING.jpg" class="leaderboard-img" onclick="zoomImage('./BOWLING.jpg')">
+		<img src="./FIN.jpg" class="leaderboard-img" onclick="zoomImage('./FIN.jpg')">
+		<img src="./FIN1.jpg" class="leaderboard-img" onclick="zoomImage('./FIN1.jpg')">
+		
+
+    </div>
+</div>
+
+<div id="imageModal" class="image-modal">
+    <span class="close-modal">&times;</span>
+    <img id="modalImg" class="modal-content">
+</div>
+
+</div>
+
+
+
+
+<script>
+
+
+let currentIndex = 0;
+let autoSwitch = true;
+let isMuted = false;
+
+
+
+
+
+const teams = [
+{
+name:"Rockford XI",
+owner:"Lokesh & Narayana & Sharath ",
+color:"#004BA0",
+ownerPhoto:"./TT1.PNG",
+ownerPhoto1:"./P1.PNG",
+ownerPhoto2:"./s.PNG",
+
+posterPhoto:"./OWNER1.PNG",
+trophyPhoto:"./Final1.JPG",
+players: [
+    { name: "Rockford XI (LOKESH)", photo: "./R.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Rockford XI (RAKESH)", photo: "./RR1.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+	{ name: "Rockford XI (PRANITH)", photo: "./R2.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Rockford XI (BHANUSASIDHAR)", photo: "./R3.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Rockford XI (SASANK)", photo: "./R4.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Rockford XI (BAPANNA)", photo: "./R5.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Rockford XI (CHANDU)", photo: "./R6.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Rockford XI (NARENDRA)", photo: "./R7.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Rockford XI (RAVI)", photo: "./R8.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Rockford XI (SHASHIDHAR)", photo: "./R9.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Rockford XI (MAHESH)", photo: "./R10.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Rockford XI (MANIKANTA)", photo: "./R11.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Rockford XI (MURALI)", photo: "./R12.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Rockford XI (NITHEESH)", photo: "./R13.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Rockford XI (Gopal)", photo: "./R14.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' }
+
+  ]
+},
+{
+name:"Sky Warriors",
+owner:"Raja Sekhar & Srinivas M ",
+color:"#F9CD05",
+ownerPhoto:"./O.png",
+ownerPhoto1:"./OO1.png",
+ownerPhoto2:"./OPL.png",
+posterPhoto:"./owner2.png",
+trophyPhoto:"./Final1.JPG",
+players: [
+    { name: "Sky Warriors (Sandeep G)", photo: "./SW1.PNG", runs: 4320, wickets: 12,matches:8,score: 145, Sixes: 3 , Fours : 4 },
+	 { name: "Sky Warriors (Shoeb)", photo: "./SW2.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Sky Warriors (Surendra)", photo: "./SW3.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Sky Warriors (Narasa Reddy)", photo: "./SW4.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Sky Warriors (Bhaskar)", photo: "./SW5.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Sky Warriors (Sudheer)", photo: "./SW6.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Sky Warriors (Kalyan)", photo: "./SW7.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Sky Warriors (Dilip)", photo: "./SW8.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Sky Warriors (Saivarma)", photo: "./SW9.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Sky Warriors (Kiran ch)", photo: "./SW10.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Sky Warriors (Avinash)", photo: "./SW11.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Sky Warriors (Arun)", photo: "./SW12.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Sky Warriors (Yuvaraj)", photo: "./SW13.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Sky Warriors (Lokesh varma)", photo: "./SW14.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Sky Warriors (Pavan N) ", photo: "./SW15.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' }
+
+  ]
+},
+{
+name:"Storm Breakers",
+owner:"Ritijeet & Praveen & Rexlin",
+color:"#EC1C24",
+ownerPhoto:"./J.png",
+ownerPhoto1:"./JR1.png",
+ownerPhoto2:"./v.png",
+posterPhoto:"./owner3.PNG",
+trophyPhoto:"./Final1.JPG",
+players: [
+    { name: "Storm Breakers (Ritijeet Mathur)", photo: "./J.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+	 { name: "Storm Breakers (Karthik Kasani)", photo: "./SB2.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Storm Breakers (Venkata Samba Siva Rao)", photo: "./SB3.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Storm Breakers (Srikanth K)", photo: "./SB4.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Storm Breakers (Faisal Mohammad) ", photo: "./SB5.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Storm Breakers (Tagore Sai Harsha)", photo: "./SB6.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Storm Breakers (Bhanu Prasad A)", photo: "./SB7.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Storm Breakers (Anand Rondi)", photo: "./SB8.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Storm Breakers (Prashanth Komirishetty) ", photo: "./SB9.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Storm Breakers (Vinod Naik Jatoth)", photo: "./SB10.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Storm Breakers (Sai Sunil Anusuri)", photo: "./SB11.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Storm Breakers (Shanmukheshwara Reddy T)", photo: "./SB12.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Storm Breakers (Dileep Manohar Reddy)", photo: "./SB13.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Storm Breakers (Sumit Salokhe)", photo: "./SB14.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Storm Breakers (Beraju Annappa B)", photo: "./SB15.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' }
+
+  ]
+  },
+{
+name:"Crypto Challengers ",
+owner:"Kumar Raju ",
+color:"#3B0A45",
+ownerPhoto:"./TT2.PNG",
+posterPhoto:"./owner4.PNG",
+ownerPhoto1:"./OPL.png",
+ownerPhoto2:"./OPL.png",
+trophyPhoto:"./Final1.JPG",
+players: [
+    { name: "Crypto Challengers  (Kumar Raju)", photo: "./TT2.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+	 { name: "Crypto Challengers  (Kiran Kumar eedu)", photo: "./CC2.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Crypto Challengers  (Prashant panday)", photo: "./CC3.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Crypto Challengers  (Tarun Cherukuri)", photo: "./CC4.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Crypto Challengers  (Talari Srikanth)", photo: "./CC5.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Crypto Challengers  (Saifulla)", photo: "./CC6.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Crypto Challengers  (Brahmaiah Tadisetty)", photo: "./CC7.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Crypto Challengers  (Anil Ch)", photo: "./CC8.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Crypto Challengers  (Gopal P)", photo: "./CC9.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Crypto Challengers  (Madhu Y)", photo: "./CC10.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Crypto Challengers  (Manoj kumar k)", photo: "./CC11.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Crypto Challengers  (Rakesh mamidi)", photo: "./CC12.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Crypto Challengers  (Kiran S)", photo: "./CC13.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Crypto Challengers  (Hruthik)", photo: "./CC14.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Crypto Challengers  (Vishnu Vardhan)", photo: "./CC15.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' }
+
+  ]
+},
+{
+name:"Team A1",
+owner:"Vamsi M & Teja",
+color:"#FF822A",
+ownerPhoto:"./VV.png",
+ownerPhoto1:"./B.png",
+ownerPhoto2:"./OPL.png",
+posterPhoto:"./owner5.PNG",
+trophyPhoto:"./Final1.JPG",
+players: [
+    { name: "Team A1 (Siva SatyaNarayana)", photo: "./AA1.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+	 { name: "Team A1 (SaiRam)", photo: "./AA2.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Team A1 (Bhuvan)", photo: "./AA3.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Team A1 (Vishnu)", photo: "./AA4.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Team A1 (Sandeep)", photo: "./AA5.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Team A1 (Naveen)", photo: "./AA6.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Team A1  (Srinivas)", photo: "./AA7.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Team A1 (Vijay)", photo: "./AA8.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : ''},
+    { name: "Team A1 (Raju B)", photo: "./AA9.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Team A1 (Srikanth)", photo: "./AA10.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Team A1 (satwik)", photo: "./AA11.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Team A1 (vaibhav)", photo: "./AA12.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Team A1  (Ashish)", photo: "./AA13.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Team A1 (Vinay)", photo: "./AA14.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Team A1 (Bhargav)", photo: "./AA15.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' }
+
+  ]
+},
+
+
+
+{
+name:"Champions XI",
+owner:"Chaitanya V ",
+color:"#004C93",
+ownerPhoto:"./CH1.png",
+ownerPhoto1:"./OPL.png",
+ownerPhoto2:"./OPL.png",
+posterPhoto:"./owner7.PNG",
+trophyPhoto:"./Final1.JPG",
+players: [
+    { name: "Champions XI (Chaitanya V)", photo: "./CH1.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+	 { name:"Champions XI (Sheiksha)",  photo: "./CH2.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : ''},
+    { name: "Champions XI (Madhu Sudhakar)", photo: "./CH3.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Champions XI (Raghu Yalakapati)", photo: "./CH4.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : ''},
+    { name: "Champions XI (Vivek)", photo: "./CH5.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : ''},
+    { name: "Champions XI (Suresh S)", photo: "./CH6.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Champions XI (GaneshBabu R)", photo: "./CH7.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Champions XI (Chandrasekhar N)", photo: "./CH8.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Champions XI (Gireesh A)", photo: "./CH9.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : ''},
+    { name: "Champions XI (Pradeep Talluri)", photo: "./CH10.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Champions XI (Nagendra M )", photo: "./CH11.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : ''},
+    { name: "Champions XI (Sai Sandeep)", photo: "./CH12.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Champions XI (Shiva Reddy G)", photo: "./CH13.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Champions XI (Mohan Raj)", photo: "./CH14.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Champions XI (Himakumar)", photo: "./CH15.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' }
+
+  ]
+},
+{
+name:"Royal Challengers",
+owner:"Shabeer & Mahendar",
+color:"#ED1B24",
+ownerPhoto:"./T.png",
+ownerPhoto1:"./TE.png",
+ownerPhoto2:"./OPL.png",
+posterPhoto:"./owner8.PNG",
+trophyPhoto:"./Final1.JPG",
+players: [
+    { name: "Royal Challengers (VIRAT)", photo: "./RC1.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+	 { name: "Royal Challengers (AJAY)", photo: "./RC2.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Royal Challengers (MUNI BHASKAR)", photo: "./RC3.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Royal Challengers (SACHIN)", photo: "./RC4.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Royal Challengers (MANOJ)", photo: "./RC5.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Royal Challengers (GANESH)", photo: "./RC6.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Royal Challengers (SAI KIRAN)", photo: "./RC7.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Royal Challengers (AMARTHYA)", photo: "./RC8.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : ''},
+    { name: "Royal Challengers (CHANDU)", photo: "./RC9.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Royal Challengers (AJITH)", photo: "./RC10.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Royal Challengers (RAJ KUMAR)", photo: "./RC11.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Royal Challengers (RAVI SHANKAR)", photo: "./RC12.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Royal Challengers (IQBAL)" , photo: "./RC13.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : ''},
+    { name: "Royal Challengers (BYAMAKESH)", photo: "./RC14.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Royal Challengers (SURENDRA)", photo: "./RC15.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' }
+
+  ]
+},
+
+
+{
+name:"Tricky Fighters",
+owner:"Venkatesh & Srinivas goud",
+color:"#ED1B24",
+ownerPhoto:"./TC1.png",
+ownerPhoto1:"./G.png",
+ownerPhoto2:"./OPL.png",
+posterPhoto:"./owner8.PNG",
+trophyPhoto:"./Final1.JPG",
+players: [
+    { name: "Tricky Fighters (Venkatesh N)", photo: "./TC1.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+	{ name: "Tricky Fighters  (Vamsi S)", photo: "./TF2.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Tricky Fighters (Rushendra)", photo: "./TF3.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Tricky Fighters (Sivanand)", photo: "./TF4.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Tricky Fighters (Diwaker)", photo: "./TF5.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Tricky Fighters (Vamsi y)", photo: "./TF6.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Tricky Fighters (Srinivas)", photo: "./TF7.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Tricky Fighters (Guru Sai)", photo: "./TF8.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : ''},
+    { name: "Tricky Fighters (Teja)", photo: "./TF9.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Tricky Fighters (Pramod)", photo: "./TF10.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Tricky Fighters (Praveen)", photo: "./TF11.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Tricky Fighters (Brahmaiah Divve)", photo: "./TF12.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Tricky Fighters ()" , photo: "./TF13.PNG" , runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : ''},
+    { name: "Tricky Fighters ()", photo: "./TF14.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' },
+    { name: "Tricky Fighters ()", photo: "./TF15.PNG", runs: '', wickets: '',matches:'',score: '', Sixes: '' , Fours : '' }
+
+  ]
+}
+
+];
+
+
+let currentTeam = teams[0];
+
+const teamList = document.getElementById("teamList");
+const hero = document.getElementById("hero");
+const playersDiv = document.getElementById("players");
+
+/* ---------------- ANNOUNCEMENTS ---------------- */
+
+const announcements = {
+    "Rockford XI":
+        "Ladies and Gentlemen Welcome to OPL SEASON-7.Presenting Rockford XI. The masters of speed and powerfull strike.",
+
+    "Sky Warriors":
+        "Ladies and Gentlemen. Presenting Sky Warriors. Rising from the flames with unstoppable passion.",
+
+    "Storm Breakers":
+        "Ladies and Gentlemen. Presenting Storm Breakers. Consistency, coordination, and confidence in every match..",
+
+    "Crypto Challengers ":
+        "Ladies and Gentlemen. Presenting Crypto Challengers . Silent hunters ready to strike.",
+
+    "Team A1":
+        "Ladies and Gentlemen. Presenting Team A1. Precision, passion and performance.",
+
+    "Team A1":
+        "Ladies and Gentlemen. Presenting Team A1. Strength in every move and courage in every moment.",
+
+    "Champions XI":
+        "Ladies and Gentlemen. Presenting Champions XI. Emerging from the shadows to conquer the game.",
+
+    "Royal Challengers":
+        "Ladies and Gentlemen. Presenting Royal Challengers. Fearlessly sailing toward victory and glory."
+};
+
+/* ---------------- SPEECH ---------------- */
+
+function speakTeamName(teamName) {
+    if (isMuted) return;
+
+    speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(
+        announcements[teamName] || `Welcome to ${teamName}`
+    );
+
+    speech.rate = 0.9;
+    speech.pitch = 1;
+    speech.volume = 1;
+
+    const voices = speechSynthesis.getVoices();
+    if (voices.length > 0) {
+        speech.voice = voices[0];
+    }
+
+    speechSynthesis.speak(speech);
+}
+
+/* ---------------- UI RENDER ---------------- */
+
+function renderTeams() {
+    teamList.innerHTML = "";
+
+    teams.forEach((t, i) => {
+        teamList.innerHTML += `
+            <div class="team-btn" onclick="selectTeam(${i})">${t.name}</div>
+        `;
+    });
+}
+
+function renderPlayers(filter) {
+
+    playersDiv.innerHTML = "";
+
+    currentTeam.players
+        .filter(p => p.name.toLowerCase().includes(filter.toLowerCase()))
+        .forEach(p => {
+
+            playersDiv.innerHTML += `
+                <div class="player">
+                    <img src="${p.photo}" onclick="zoomImage('${p.photo}')">
+                    <h4>${p.name}</h4>
+
+     <div class="player-stats">
+     <p>🏏 Runs: ${p.runs}</p>
+<p>🎯 Wickets: ${p.wickets}</p>
+<p>6️⃣ Sixes: ${p.Sixes}</p>
+<p>4️⃣ Fours: ${p.Fours}</p>
+ <p>⭐ Score: ${p.score}</p> 
+   </div>
+                </div>
+            `;
+        });
+}
+
+/* ---------------- TEAM SWITCH ---------------- */
+
+function selectTeam(index) {
+    currentIndex = index;
+    currentTeam = teams[index];
+	
+	// Hide Leaderboard and show Team Dashboard
+    document.getElementById("leaderboardPage").style.display = "none";
+    document.getElementById("hero").style.display = "block";
+    document.querySelector(".search").style.display = "block";
+    document.getElementById("players").style.display = "grid";
+
+    hero.style.background =
+        `linear-gradient(135deg,${currentTeam.color},#0b1224)`;
+
+    hero.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+            <div>
+                <h1>${currentTeam.name}</h1>
+            </div>
+
+            <div style="text-align:right;">
+                <div id="dateTime"></div>
+                <button id="muteBtn">${isMuted ? "🔇 Voice OFF" : "🔊 Voice ON"}</button>
+            </div>
+        </div>
+
+      <div class="owner">
+
+    <img src="${currentTeam.ownerPhoto}"
+     class="owner-photo"
+     onclick="zoomImage('${currentTeam.ownerPhoto}')">
+	 
+	 <img src="${currentTeam.ownerPhoto1}"
+     class="owner-photo"
+     onclick="zoomImage('${currentTeam.ownerPhoto1}')">
+	 
+	 <img src="${currentTeam.ownerPhoto2}"
+     class="owner-photo"
+     onclick="zoomImage('${currentTeam.ownerPhoto2}')">
+
+    <div>
+        <h3>👑 Mentors</h3>
+        <h2>${currentTeam.owner}</h2>
+		<div class="hero-trophy">
+    🏆 Do you want to deserve this trophy? 
+</div>
+    </div>
+	
+	
+	
+
+        <div class="stats">
+            <div class="stat"><h3>120</h3><p>Players</p></div>
+            <div class="stat"><h3>OLIVE PREMIER LEAGUE</h3></div>
+            <div class="stat"><h4>SEASON-7</h4><p>2026</p></div>
+        </div>
+		
+		<!--<div>
+
+    <img src="${currentTeam.posterPhoto}"
+         class="poster-img"
+         onclick="zoomImage('${currentTeam.posterPhoto}')">
+
+</div>
+
+<div>
+
+    <img src="${currentTeam.trophyPhoto}"
+         class="trophy-img"
+         onclick="zoomImage('${currentTeam.trophyPhoto}')">
+
+</div> -->
+		
+		
+    `;
+	
+
+    attachMuteButton();
+    updateDateTime();
+    renderPlayers("");
+    speakTeamName(currentTeam.name);
+}
+
+/* ---------------- AUTO SWITCH ---------------- */
+
+function autoChangeTeam() {
+    setInterval(() => {
+        if (!autoSwitch) return;
+
+        currentIndex = (currentIndex + 1) % teams.length;
+        selectTeam(currentIndex);
+
+    }, 35000);
+}
+
+/* ---------------- MUTE BUTTON ---------------- */
+
+function attachMuteButton() {
+    const muteBtn = document.getElementById("muteBtn");
+
+    muteBtn.onclick = () => {
+        isMuted = !isMuted;
+
+        if (isMuted) {
+            speechSynthesis.cancel();
+            muteBtn.innerHTML = "🔇 Voice OFF";
+        } else {
+            muteBtn.innerHTML = "🔊 Voice ON";
+        }
+    };
+}
+
+/* ---------------- DATE TIME ---------------- */
+
+function updateDateTime() {
+    const now = new Date();
+
+    const options = {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    };
+
+    const date = now.toLocaleDateString('en-IN', options);
+    const time = now.toLocaleTimeString('en-IN');
+
+    const dt = document.getElementById("dateTime");
+
+    if (dt) {
+        dt.innerHTML = `${date}<br>${time}`;
+    }
+}
+
+/* ---------------- INIT (IMPORTANT ORDER FIX) ---------------- */
+
+window.speechSynthesis.onvoiceschanged = () => {
+    speechSynthesis.getVoices();
+};
+
+renderTeams();
+selectTeam(0);
+autoChangeTeam();
+
+updateDateTime();
+setInterval(updateDateTime, 1000);
+
+document.getElementById("search")
+.addEventListener("input", (e) => {
+    renderPlayers(e.target.value);
+});
+
+
+function zoomImage(src){
+    document.getElementById("imageModal").style.display = "flex";
+    document.getElementById("modalImg").src = src;
+}
+
+document.addEventListener("click", function(e){
+
+    const modal = document.getElementById("imageModal");
+
+    if(
+        e.target.id === "imageModal" ||
+        e.target.classList.contains("close-modal")
+    ){
+        modal.style.display = "none";
+    }
+});
+
+
+function showLeaderboard(){
+
+    document.getElementById("hero").style.display = "none";
+    document.querySelector(".search").style.display = "none";
+    document.getElementById("players").style.display = "none";
+
+    document.getElementById("leaderboardPage").style.display = "block";
+}
+
+
+
+
+
+
+</script>
+
+</body>
+</html>
